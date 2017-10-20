@@ -14,8 +14,8 @@ Below is an example schema represented in JSON for clarity, then MsgPack for acc
 * `time` - **required** - The number of seconds since the most recent **Sunday midnight** defining the starting time to block this list of MAC addresses.  12:00:01 AM is `time` = `1`.
 * `indexes` - **required** - The list of indexes into the `macs` array to apply during this window of time.
 * `macs` - **optional** - The array with the full list of MAC addresses that can be blocked.
-* `absolute-schedule` - **optional** - This is the section of the document that describes the window of time that replaces the normal weekly schedule.  All times in the absolute schedule are considered contiguous and are required to fully express the schedule.  At the point in time where the latest `unix-time` entry is encountered, the `absolute-schedule` immediately has no effect and the `weekly-schedule` is applied.
-* `unix-time` - **required** - The unix time (number of seconds since January 1, 1970) defining the starting time to block this list of MAC addresses.
+* `absolute-schedule` - **optional** - This is the section of the document that describes the window of time that replaces the normal weekly schedule.  All times in the absolute schedule are considered contiguous and are required to fully express the schedule.  At the point in time where the latest `unix-time` entry is encountered, this entry is applied and is in effect until the next scheduled event in the `absolute-schedule` will be triggered.
+* `unix-time` - **required** - The unix time (number of seconds since January 1, 1970) defining the starting time to block this list of MAC addresses.  Additionally, the special value of `0` is allowed to indicate a time that has passed in order to accommodate slight clock differences between client and server.
 
 ```
 {
@@ -58,9 +58,58 @@ Hex MsgPack:
 0x00, 0x02
 ```
 
-## Helpful Things
+## Example Use Cases
 
-When defining the latest (aka last) entry in the `absolute-schedule` it is suggested to make the list of blocked MAC addresses match exactly the point in the `weekly-schedule` to avoid any possible surprises or confusion.  At this exact moment in time, the `weekly-schedule` is in control.
+A simple schedule on an account with two devices, the first of which is blocked on school nights from 9:00 PM to 9:00 AM.
+
+```
+{
+    "macs": [
+        "11:22:33:44:55:aa",
+        "66:77:88:99:ee:ff"
+    ],
+    "weekly-schedule": [
+        { "time" = 75600, "indexes" = [0] },
+        { "time" = 118800, "indexes" = null },
+        { "time" = 162000, "indexes" = [0] },
+        { "time" = 205200, "indexes" = null },
+        { "time" = 248400, "indexes" = [0] },
+        { "time" = 291600, "indexes" = null },
+        { "time" = 334800, "indexes" = [0] },
+        { "time" = 378000, "indexes" = null },
+        { "time" = 421200, "indexes" = [0] },
+        { "time" = 464400, "indexes" = null }
+    ]
+}
+```
+
+A modification on the above account, with the intention of blocking access from *now* (January 1st, 2020, 6:00PM) for the duration of one hour.  This occurs outside of the normal blocked window.
+```
+    // ...
+    "absolute-schedule": [
+        { "unix-time" = 1577901600, "indexes" = [0]},
+        { "unix-time" = 1577905200, "indexes" = null}
+    ]
+```
+
+A modification of the first example, with the intention of cancelling the blockage of any devices for the duration of the rest of the evening (January 1st, 2020, 6:00PM).  This occurs outside of the normal blocked window.  Note this simply replaces the next regularly scheduled event.
+```
+    // ...
+    "absolute-schedule": [
+        { "unix-time" = 1577912400, "indexes" = null}
+    ]
+```
+
+A modification of the first example, with the intention of cancelling the blockage of any devices for the duration of the rest of the evening starting *now* (January 1st, 2020, 10:00PM).  This occurs during an active block window.  Note the ending event is required and coincides with a regularly scheduled event.  This is necessary to determine the natural expiration of the absolute schedule when a value of `0` is used to indicate the immediate start of this schedule.
+```
+    // ...
+    "absolute-schedule": [
+        { "unix-time" = 0, "indexes" = null},
+        { "unix-time" = 1577955600, "indexes" = null}
+    ]
+```
+
+## Helpful Things
 
 If the `weekly-schedule` is not present, the default semantics are to not block any MAC addresses.
 
