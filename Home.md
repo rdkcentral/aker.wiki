@@ -8,6 +8,8 @@ Ultimately Aker will choose either the `weekly-schedule` or the `absolute-schedu
 
 ## Schedule Schema
 
+**Update coming with shorter names**
+
 Below is an example schema represented in JSON for clarity, then MsgPack for accuracy.
 
 * `weekly-schedule` - **optional** - This is the section of the document that describes the recurring weekly schedule.
