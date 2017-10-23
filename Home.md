@@ -22,7 +22,7 @@ Below is an example schema represented in JSON for clarity, then MsgPack for acc
     "weekly-schedule": [
         { "time": 10, "indexes": [0, 1, 3] },
         { "time": 20, "indexes": [0] },
-        { "time": 30, "indexes": [] }
+        { "time": 30, "indexes": null }
     ],
 
     "macs": [
