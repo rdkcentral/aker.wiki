@@ -14,8 +14,8 @@ Below is an example schema represented in JSON for clarity, then MsgPack for acc
 * `time` - **required** - The number of seconds since the most recent **Sunday midnight** defining the starting time to block this list of MAC addresses.  12:00:01 AM is `time` = `1`.
 * `indexes` - **required** - The list of indexes into the `macs` array to apply during this window of time.
 * `macs` - **optional** - The array with the full list of MAC addresses that can be blocked.
-* `absolute` - **optional** - This is the section of the document that describes the window of time that replaces the normal weekly schedule.  All times in the absolute schedule are considered contiguous and are required to fully express the schedule.  At the point in time where the latest `unix-time` entry is encountered, this entry is applied and is in effect until the next scheduled event in the `absolute` will be triggered.
-* `unix-time` - **required** - The unix time (number of seconds since January 1, 1970) defining the starting time to block this list of MAC addresses.  Additionally, the special value of `0` is allowed to indicate a time that has passed in order to accommodate slight clock differences between client and server.
+* `absolute` - **optional** - This is the section of the document that describes the window of time that replaces the normal weekly schedule.  All times in the absolute schedule are considered contiguous and are required to fully express the schedule.  At the point in time where the latest `unix_time` entry is encountered, this entry is applied and is in effect until the next scheduled event in the `absolute` will be triggered.
+* `unix_time` - **required** - The unix time (number of seconds since January 1, 1970) defining the starting time to block this list of MAC addresses.  Additionally, the special value of `0` is allowed to indicate a time that has passed in order to accommodate slight clock differences between client and server.
 
 ```
 {
@@ -33,7 +33,7 @@ Below is an example schema represented in JSON for clarity, then MsgPack for acc
     ],
 
     "absolute": [
-        { "unix-time": 1508213527, "indexes": [0, 2] }
+        { "unix_time": 1508213527, "indexes": [0, 2] }
     ]
 }
 ```
@@ -48,7 +48,7 @@ Hex MsgPack:
 00000060: 353a 3636 3a62 62b1 3333 3a34 343a 3535  5:66:bb.33:44:55
 00000070: 3a36 363a 3737 3a63 63b1 3434 3a35 353a  :66:77:cc.44:55:
 00000080: 3636 3a37 373a 3838 3a64 64a8 6162 736f  66:77:88:dd.abso
-00000090: 6c75 7465 9182 a975 6e69 782d 7469 6d65  lute...unix-time
+00000090: 6c75 7465 9182 a975 6e69 785f 7469 6d65  lute...unix_time
 000000a0: ce59 e583 17a7 696e 6465 7865 7392 0002  .Y....indexes...
 ```
 
@@ -81,8 +81,8 @@ A modification on the above account, with the intention of blocking access from 
 ```
     // ...
     "absolute": [
-        { "unix-time" = 1577901600, "indexes" = [0]},
-        { "unix-time" = 1577905200, "indexes" = null}
+        { "unix_time" = 1577901600, "indexes" = [0]},
+        { "unix_time" = 1577905200, "indexes" = null}
     ]
 ```
 
@@ -90,7 +90,7 @@ A modification of the first example, with the intention of canceling the blockag
 ```
     // ...
     "absolute": [
-        { "unix-time" = 1577912400, "indexes" = null}
+        { "unix_time" = 1577912400, "indexes" = null}
     ]
 ```
 
@@ -98,8 +98,8 @@ A modification of the first example, with the intention of canceling the blockag
 ```
     // ...
     "absolute": [
-        { "unix-time" = 0, "indexes" = null},
-        { "unix-time" = 1577955600, "indexes" = null}
+        { "unix_time" = 0, "indexes" = null},
+        { "unix_time" = 1577955600, "indexes" = null}
     ]
 ```
 
