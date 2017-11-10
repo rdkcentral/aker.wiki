@@ -62,7 +62,7 @@ A simple schedule on an account with two devices, the first of which is blocked 
         "11:22:33:44:55:aa",
         "66:77:88:99:ee:ff"
     ],
-    "weekly-schedule": [
+    "weekly": [
         { "time" = 75600, "indexes" = [0] },
         { "time" = 118800, "indexes" = null },
         { "time" = 162000, "indexes" = [0] },
