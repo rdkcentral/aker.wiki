@@ -63,16 +63,16 @@ A simple schedule on an account with two devices, the first of which is blocked 
         "66:77:88:99:ee:ff"
     ],
     "weekly": [
-        { "time" = 75600, "indexes" = [0] },
-        { "time" = 118800, "indexes" = null },
-        { "time" = 162000, "indexes" = [0] },
-        { "time" = 205200, "indexes" = null },
-        { "time" = 248400, "indexes" = [0] },
-        { "time" = 291600, "indexes" = null },
-        { "time" = 334800, "indexes" = [0] },
-        { "time" = 378000, "indexes" = null },
-        { "time" = 421200, "indexes" = [0] },
-        { "time" = 464400, "indexes" = null }
+        { "time": 75600, "indexes": [0] },
+        { "time": 118800, "indexes": null },
+        { "time": 162000, "indexes": [0] },
+        { "time": 205200, "indexes": null },
+        { "time": 248400, "indexes": [0] },
+        { "time": 291600, "indexes": null },
+        { "time": 334800, "indexes": [0] },
+        { "time": 378000, "indexes": null },
+        { "time": 421200, "indexes": [0] },
+        { "time": 464400, "indexes": null }
     ]
 }
 ```
@@ -81,8 +81,8 @@ A modification on the above account, with the intention of blocking access from 
 ```
     // ...
     "absolute": [
-        { "unix_time" = 1577901600, "indexes" = [0]},
-        { "unix_time" = 1577905200, "indexes" = null}
+        { "unix_time": 1577901600, "indexes": [0]},
+        { "unix_time": 1577905200, "indexes": null}
     ]
 ```
 
@@ -90,7 +90,7 @@ A modification of the first example, with the intention of canceling the blockag
 ```
     // ...
     "absolute": [
-        { "unix_time" = 1577912400, "indexes" = null}
+        { "unix_time": 1577912400, "indexes": null}
     ]
 ```
 
@@ -98,8 +98,8 @@ A modification of the first example, with the intention of canceling the blockag
 ```
     // ...
     "absolute": [
-        { "unix_time" = 0, "indexes" = null},
-        { "unix_time" = 1577955600, "indexes" = null}
+        { "unix_time": 0, "indexes": null},
+        { "unix_time": 1577955600, "indexes": null}
     ]
 ```
 
