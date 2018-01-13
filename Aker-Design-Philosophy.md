@@ -14,7 +14,7 @@ The existing CCSP based solution has a number of problems that created both oper
 * Eliminate the need for server based scheduling engine
 * Eliminate the need for altering schedules for DST transitions
 * Enable arbitrarily complex schedules at no extra client complexity
-* No homermobiles
+* **No homermobiles**
 
 ![homermobile](https://vignette.wikia.nocookie.net/simpsons/images/0/05/TheHomer.png/revision/latest?cb=20090908145331)
 
