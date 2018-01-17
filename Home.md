@@ -13,10 +13,12 @@ Below is an example schema represented in JSON for clarity, then MsgPack for acc
 * `weekly` - **optional** - This is the section of the document that describes the recurring weekly schedule.
 * `time` - **required** - The number of seconds since the most recent **Sunday midnight** defining the starting time to block this list of MAC addresses.  12:00:01 AM is `time` = `1`.
 * `indexes` - **required** - The list of indexes into the `macs` array to apply during this window of time.
-* `macs` - **optional** - The array with the full list of MAC addresses that can be blocked.
+* `macs` - **required** - The array with the full list of MAC addresses that can be blocked.  If present and empty, the schedule is considered invalid.
 * `absolute` - **optional** - This is the section of the document that describes the window of time that replaces the normal weekly schedule.  All times in the absolute schedule are considered contiguous and are required to fully express the schedule.  At the point in time where the latest `unix_time` entry is encountered, this entry is applied and is in effect until the next scheduled event in the `absolute` will be triggered.
 * `unix_time` - **required** - The unix time (number of seconds since January 1, 1970) defining the starting time to block this list of MAC addresses.  Additionally, the special value of `0` is allowed to indicate a time that has passed in order to accommodate slight clock differences between client and server.
 * `time_zone` - **required** - The time zone name the `weekly` portion of the schedule is referenced to.
+
+If both `weekly` and `absolute` are missing or empty, the schedule is considered invalid.
 
 ```
 {
