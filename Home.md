@@ -111,6 +111,10 @@ A modification of the first example, with the intention of canceling the blockag
     ]
 ```
 
+## Timezone Data
+
+Aker depends on the POSIX timezone data.  If the platform running Aker has an incomplete or reduced list of timezones, there is nothing Aker will do to correct that.  It is up to the producer of schedules to coordinate with the list of available timezones on the target device.  This coordination is outside the scope of Aker.
+
 ## Helpful Things
 * If the `weekly` is not present, the default semantics are to not block any MAC addresses.
 * If the `absolute` is not present, there is no affect on the lists of blocked MAC addresses.
