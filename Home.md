@@ -17,6 +17,7 @@ Below is an example schema represented in JSON for clarity, then MsgPack for acc
 * `absolute` - **optional** - This is the section of the document that describes the window of time that replaces the normal weekly schedule.  All times in the absolute schedule are considered contiguous and are required to fully express the schedule.  At the point in time where the latest `unix_time` entry is encountered, this entry is applied and is in effect until the next scheduled event in the `absolute` will be triggered.
 * `unix_time` - **required** - The unix time (number of seconds since January 1, 1970) defining the starting time to block this list of MAC addresses.  Additionally, the special value of `0` is allowed to indicate a time that has passed in order to accommodate slight clock differences between client and server.
 * `time_zone` - **required** - The time zone name the `weekly` portion of the schedule is referenced to.
+* `report_rate` - **optional (default: 0)** - The number of seconds between metrics reports sent through Xmidt.  A random value between 0 and `report_rate` is added to the reports to prevent spikes.  The value 0 indicates no report should be sent.  The shortest reporting rate permitted is `3600` seconds (1 hour) in 1.1.0.
 
 If both `weekly` and `absolute` are missing or empty, the schedule is considered invalid.
 
@@ -39,12 +40,14 @@ If both `weekly` and `absolute` are missing or empty, the schedule is considered
 
     "absolute": [
         { "unix_time": 1508213527, "indexes": [0, 2] }
-    ]
+    ],
+
+    "report_rate": 3600
 }
 ```
 Hex MsgPack:
 ```
-00000000: 84a9 7469 6d65 5f7a 6f6e 65b0 416d 6572  ..time_zone.Amer
+00000000: 85a9 7469 6d65 5f7a 6f6e 65b0 416d 6572  ..time_zone.Amer
 00000010: 6963 612f 4e65 775f 596f 726b a677 6565  ica/New_York.wee
 00000020: 6b6c 7993 82a4 7469 6d65 0aa7 696e 6465  kly...time..inde
 00000030: 7865 7393 0001 0382 a474 696d 6514 a769  xes......time..i
@@ -56,7 +59,8 @@ Hex MsgPack:
 00000090: 373a 6363 b134 343a 3535 3a36 363a 3737  7:cc.44:55:66:77
 000000a0: 3a38 383a 6464 a861 6273 6f6c 7574 6591  :88:dd.absolute.
 000000b0: 82a9 756e 6978 5f74 696d 65ce 59e5 8317  ..unix_time.Y...
-000000c0: a769 6e64 6578 6573 9200 02              .indexes...
+000000c0: a769 6e64 6578 6573 9200 02ab 7265 706f  .indexes....repo
+000000d0: 7274 5f72 6174 65cd 0e10                 rt_rate...
 ```
 
 ## Example Use Cases
